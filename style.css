@@ -387,3 +387,41 @@ footer{
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
+
+
+/* Articles ---------- */
+.articles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.article-card {
+  background: white;
+  border: 3px solid #0053c7;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.article-card h2 {
+  font-size: 1.3rem;
+  color: #0053c7;
+}
+
+.article-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
