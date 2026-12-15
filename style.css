@@ -212,6 +212,14 @@ footer{
         height: 40px;
     }
 
+    .deck {
+        width: 92vw;
+    }
+
+    .page {
+        padding: 20px 12px;
+    }
+
     /* minesweeper ---------- */
     .game-stats button {
     padding: 6px 10px;
@@ -227,8 +235,13 @@ footer{
 
     /* project ---------- */
     .projects-grid {
+        grid-template-columns: 1fr;
         gap: 15px;
-        padding: 0 10px;
+        padding: 0;
+    }
+
+    .project-card {
+        padding: 16px;
     }
 
     .project-card h2 {
@@ -283,7 +296,7 @@ footer{
 
 #minesweeper-board {
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 1px;
     width: 100%;
     max-width: 100%;
@@ -310,12 +323,17 @@ footer{
 .cell {
     width: 100%;
     aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
     background-color: #0053c7;
     border: 3px outset #4994fd;
     font-size: clamp(12px, 3vw, 18px);
+    line-height: 1;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 .cell.revealed {
@@ -338,7 +356,7 @@ footer{
 /* Projects ---------- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
   width: 100%;
   max-width: 1000px;
@@ -355,10 +373,15 @@ footer{
   flex-direction: column;
   gap: 12px;
   transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .project-card img {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   border-radius: 8px;
   object-fit: cover;
 }
@@ -366,12 +389,14 @@ footer{
 .project-card h2 {
   font-size: 1.3rem;
   color: #0053c7;
+  overflow-wrap: break-word;
 }
 
 .project-card p {
   font-size: 0.95rem;
   line-height: 1.5;
   flex: 1;
+  overflow-wrap: break-word;
 }
 
 .project-card a {
@@ -381,6 +406,8 @@ footer{
   padding: 8px 16px;
   border-radius: 5px;
   font-weight: bold;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .project-card:hover {
